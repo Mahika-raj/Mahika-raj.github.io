@@ -186,6 +186,7 @@
       .card { padding: 22px 20px 20px 34px; transform: none !important; }
       .card::after { left: 22px; }
     }
+
   </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="bcd0b75a-8c47-4bd3-948d-0540a5566964"></script></head>
 
@@ -208,7 +209,7 @@
       <p class="eyebrow">// field notes</p>
       <h1>Research</h1>
       <p>
-        Three labs right now, plus the one where this started. From the outside the work
+        Three labs so far, plus the one where this started. From the outside the work
         doesn&rsquo;t look related &mdash; generative diffusion, a retrieval system for scientific
         papers, gait data from patients &mdash; but what I keep coming back to is evaluation.
         Working out whether a model is actually better, or just looks better, is usually the
@@ -220,10 +221,10 @@
 
       <article class="card">
         <div class="c-top">
-          <span class="c-role">Machine Learning Research Intern</span>
-          <span class="c-dates">Jun 2026 &ndash; Aug 2026</span>
+          <span class="c-role">Machine Learning Researcher (NSF REU from Aug 2026)</span>
+          <span class="c-dates">Jun 2026 &ndash; Present</span>
         </div>
-        <h2 class="c-org">Signal Lab</h2>
+        <h2 class="c-org">Prof. Sriram Vishwanath&rsquo;s Group</h2>
         <p class="c-where">Atlanta, GA &middot; generative diffusion models</p>
         <ul>
           <li>Implemented and benchmarked soft-autoregressive diffusion against standard diffusion in <strong>PyTorch</strong>, spanning 1D time-series and 2D spatiotemporal PDE (video) generation with <strong>3D U-Net</strong> architectures on <strong>NVIDIA V100 GPUs</strong>.</li>
@@ -238,16 +239,15 @@
       <article class="card">
         <div class="c-top">
           <span class="c-role">Machine Learning Research Assistant</span>
-          <span class="c-dates">May 2026 &ndash; Present</span>
+          <span class="c-dates">May 2026 &ndash; Sep 2026</span>
         </div>
         <h2 class="c-org"><a href="https://vidajamali.github.io/" target="_blank" rel="noopener">Georgia Institute of Technology, Jamali Lab</a><svg class="ext" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.6 8.6 3.4M4.6 3.4h4v4" /></svg></h2>
         <p class="c-where">Atlanta, GA &middot; grounded retrieval &amp; hallucination measurement</p>
         <ul>
           <li>Built an end-to-end multi-agent <strong>RAG</strong> system (self-hosted <strong>Qwen 7B</strong> served on GPU via <strong>vLLM</strong>) that grounds scientific recommendations in a 50-document corpus and verifies every claim against its cited source, reaching <strong>100% citation validity</strong> against a RAG baseline that fabricated references.</li>
-          <li>Engineered a 5-tier evaluation benchmark and automated scoring pipeline, including OCR recovery of image-only PDFs, to quantify hallucination in AI-generated scientific claims.</li>
+          <li>Engineered a 3-tier evaluation benchmark and automated scoring pipeline, including OCR recovery of image-only PDFs, to quantify hallucination in AI-generated scientific claims.</li>
           <li>Extract experimental parameters from unstructured scientific literature into structured, queryable datasets for autonomous experimentation workflows.</li>
         </ul>
-        <p class="status"><span class="pip" aria-hidden="true"></span>NeurIPS 2026 workshop paper in progress, with a materials-science lab</p>
       </article>
 
       <article class="card">
@@ -261,9 +261,8 @@
           <li>Build an end-to-end ML pipeline to predict orthostatic hypotension in <strong>Parkinson&rsquo;s</strong> patients from <strong>3D motion-capture</strong> gait data &mdash; full-body marker trajectories from 60 patients across 3 walking tasks &mdash; spanning preprocessing, feature extraction, training and evaluation.</li>
           <li>Implemented and adapted <strong>DeepConvLSTM</strong>, <strong>ST-GCN</strong> and <strong>Transformer</strong> sequence models against XGBoost and Random Forest baselines, and presented the comparison to clinical collaborators.</li>
           <li>Engineered a <strong>leakage-safe evaluation framework</strong>: patient-grouped repeated k-fold CV so no patient appears in both splits, in-fold FDR-controlled selection over 780+ <strong>TSFRESH</strong> features, and SMOTE for class imbalance &mdash; reporting AUPRC and macro-F1 rather than accuracy, which the majority class was inflating.</li>
-          <li>Designed a cross-medication generalisation experiment (train off-medication, test on-medication) and found that the apparent transfer could reflect <strong>subject-level confounding</strong> rather than physiological signal.</li>
         </ul>
-        <p class="status"><span class="pip" aria-hidden="true"></span>Manuscript in progress</p>
+        <p class="status"><span class="pip" aria-hidden="true"></span>First-author manuscript in progress</p>
       </article>
 
       <article class="card">
@@ -317,7 +316,7 @@
         <div class="tags">
           <span>SLURM</span><span>HPC &amp; multi-GPU training</span><span>CUDA</span><span>Mixed precision (AMP)</span>
           <span>GPU model serving</span><span>Linux</span><span>Docker</span><span>Git</span>
-          <span>AWS</span><span>GCP</span>
+          <span>AWS</span>
         </div>
       </div>
     </section>

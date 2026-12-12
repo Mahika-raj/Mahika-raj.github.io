@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Mahika Raj</title>
-  <meta name="description" content="Projects by Mahika Raj: a fused GroupNorm+SiLU CUDA kernel for diffusion U-Nets, a fuel-aware vision-language UAV navigation pipeline, Mytherium, a hybrid-retrieval research assistant, and VeriStack, a feature store targeting training-serving skew." />
+  <meta name="description" content="Projects by Mahika Raj: a fused GroupNorm+SiLU CUDA kernel for diffusion U-Nets, a fuel-aware vision-language UAV navigation pipeline, Mytherium, a multi-agent research assistant with a live demo, Synapse (a brain-health web app), and VeriStack, a feature store targeting training-serving skew." />
   <link rel="canonical" href="https://mahikaraj.com/projects.html" />
 
   <meta property="og:type" content="website" />
@@ -135,6 +135,20 @@
       .p-link:hover { transform: none; }
     }
 
+    /* Headline numbers for a project, from its saved eval runs. */
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin: 16px 0 4px;
+    }
+    @media (max-width: 560px) { .metrics { grid-template-columns: 1fr; } }
+    .metric {
+      border: 1px solid rgba(var(--accent-rgb), .22); border-radius: 10px;
+      background: rgba(var(--accent-rgb), .05); padding: 12px 14px;
+    }
+    .metric .m-val { display: block; font-size: 22px; font-weight: 600; color: #fff; letter-spacing: .01em; }
+    .metric .m-lbl { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.4; color: rgba(255,255,255,.62); }
+    .m-note { margin: 8px 0 0; font-size: 11.5px; color: rgba(255,255,255,.5); }
+
     /* An honest marker for work still in flight. */
     .wip {
       display: inline-block; margin-left: 10px; vertical-align: 2px;
@@ -192,6 +206,62 @@
       <article class="proj">
         <span class="p-num" aria-hidden="true"></span>
         <div class="p-top">
+          <h2 class="p-title">Agentic Research Assistant<span class="wip">live demo</span></h2>
+          <span class="p-dates">Feb 2026 &ndash; Present</span>
+        </div>
+        <div class="stack">
+          <span>Python</span><span>Claude API</span><span>Qdrant</span><span>BM25</span><span>fastembed</span>
+          <span>asyncio</span><span>Pydantic</span><span>Streamlit</span><span>pytest</span>
+        </div>
+        <ul>
+          <li>Built a research assistant that answers questions over 100 arXiv <code>cs.LG</code> papers (<strong>5,068 chunks</strong> in Qdrant) with citations. It runs as a single agent looping over three tools (search, paper metadata, section lookup) or as a <strong>multi-agent pipeline</strong>: a coordinator splits the question, researchers run in parallel with <code>asyncio</code>, and an analyst and writer turn their findings into one cited answer.</li>
+          <li>Hybrid retrieval combines dense embeddings (<code>all-MiniLM-L6-v2</code> via fastembed) with BM25, min-max normalizing each within the retrieval pool before an alpha-weighted merge so neither scale silently dominates. On a 70-question topical set, BM25-heavy weights reached P@5 0.98 against 0.93 for dense only.</li>
+          <li>Added a <strong>verifier agent</strong> on a different model from the writer (Claude Opus checking Claude Sonnet). It splits an answer into single claims, judges each one against the cited papers only with a word-for-word quote, checks in code that the quote really is in the paper, and rewrites claims the papers don&rsquo;t support.</li>
+          <li>Wrote an eval harness for precision@k, MRR, latency, run-to-run consistency, faithfulness and abstention, with 92 offline tests run against a mocked LLM.</li>
+          <li>Deployed a <strong>Streamlit dashboard</strong> to ask questions, compare dense and BM25 scores per chunk, read agent traces, chart eval runs and rate answers by hand.</li>
+        </ul>
+        <a class="p-link" style="margin-right:8px" href="https://research-assistant-mahika.streamlit.app" target="_blank" rel="noopener">Try the live demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="p-link" href="https://github.com/Mahika-raj/Agentic-Research-Assistant" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/Mahika-raj/Agentic-Research-Assistant <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <div class="metrics">
+          <div class="metric"><span class="m-val">0.98</span><span class="m-lbl">precision@5 with hybrid search, vs 0.93 dense only (64 topical questions)</span></div>
+          <div class="metric"><span class="m-val">100%</span><span class="m-lbl">of answers cite their source papers (24 runs)</span></div>
+          <div class="metric"><span class="m-val">4 / 4</span><span class="m-lbl">unanswerable questions declined, with 0 false refusals</span></div>
+          <div class="metric"><span class="m-val">70&ndash;77%</span><span class="m-lbl">of claims fully supported by the cited papers, per the verifier</span></div>
+          <div class="metric"><span class="m-val">1&ndash;2%</span><span class="m-lbl">of claims unsupported; the rest are partly supported and get narrowed</span></div>
+          <div class="metric"><span class="m-val">31 ms</span><span class="m-lbl">median search time over 5,068 chunks</span></div>
+        </div>
+        <p class="m-note">Pilot: 12 questions, 2 runs each. The gold set was labelled by an LLM, so treat these as indicative. Ranges show two checker models.</p>
+      </article>
+
+      <article class="proj">
+        <span class="p-num" aria-hidden="true"></span>
+        <div class="p-top">
+          <h2 class="p-title">Synapse<span class="wip">capstone team project</span></h2>
+          <span class="p-dates">Fall 2026</span>
+        </div>
+        <div class="stack">
+          <span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span>
+          <span>Firestore</span><span>Zod</span><span>Vitest</span><span>GitHub Actions</span>
+        </div>
+        <ul>
+          <li>A brain-health wellness web app built by a five-person Georgia Tech capstone team. I talked with the client and showed the project at the Capstone Expo.</li>
+          <li>Built the rule-based <strong>program engine</strong> that turns users&rsquo; cognitive quiz scores (z-scores across 9 brain domains) into personalized weekly activity plans. It&rsquo;s plain functions with no database, clock, randomness or AI inside, and the rules live in a data table whose version is saved with every plan, so any plan can be explained and reproduced.</li>
+          <li>Built the Express route that generates a plan, with Zod validation on the request and unit plus Firestore-emulator integration tests, and the React Plan Builder page that previews plans as the scores change.</li>
+          <li>Set up the team&rsquo;s CI on GitHub Actions: format, lint, typecheck, unit tests and build, then integration tests against a Firestore emulator.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><span class="m-val">9</span><span class="m-lbl">brain domains scored from the cognitive quiz</span></div>
+          <div class="metric"><span class="m-val">41</span><span class="m-lbl">unit tests on the program engine</span></div>
+          <div class="metric"><span class="m-val">5</span><span class="m-lbl">people on the team, plus a client</span></div>
+          <div class="metric"><span class="m-val">up to 3</span><span class="m-lbl">weakest domains drive each personalized plan</span></div>
+        </div>
+        <p class="m-note">Private team repository, so there&rsquo;s no public code link.</p>
+      </article>
+      <article class="proj">
+        <span class="p-num" aria-hidden="true"></span>
+        <div class="p-top">
           <h2 class="p-title">Fused GroupNorm + SiLU GPU Kernel</h2>
           <span class="p-dates">Jul 2026 &ndash; Aug 2026</span>
         </div>
@@ -201,12 +271,19 @@
         </div>
         <ul>
           <li>Wrote a fused GroupNorm + SiLU CUDA kernel for diffusion U-Net backbones, cutting HBM traffic from 5 to 3 array-sized passes via block-per-group warp-shuffle reductions, fp32 accumulation, and vectorized 128-bit loads verified in SASS.</li>
-          <li>Benchmarked against PyTorch eager, torch.compile, and a Triton port of the same algorithm: 2.3&ndash;3.5&times; over eager and 1.1&ndash;5.0&times; over torch.compile at 48% of peak HBM bandwidth.</li>
-          <li>Predicted 1.67&times; from a memory-traffic count and measured 1.3&ndash;3.5&times; instead. The spread falls exactly on L2 capacity &mdash; below it the intermediate never reaches HBM so fusion saves little, above it every implementation converges on the memory system&rsquo;s limit and the code stops mattering.</li>
+          <li>Benchmarked on a Tesla T4 (fp16, seven shapes from 1.3 MB to 134.2 MB) against PyTorch eager, <code>torch.compile</code> and a Triton port of the same algorithm: <strong>2.32&ndash;3.54&times;</strong> over eager and <strong>1.09&ndash;5.00&times;</strong> over <code>torch.compile</code>, faster than both on every shape.</li>
+          <li>Predicted 1.67&times; from a memory-traffic count and measured something else, and the split falls on L2 capacity. On small, L2-resident shapes the bottleneck is per-block efficiency, where adaptive block sizes and 128-bit loads opened a 5&times; gap over <code>torch.compile</code>, which was slower than eager there. On the largest tensors every implementation hits the memory system&rsquo;s limit (48&ndash;49% of peak) and Triton and CUDA finish within 2%.</li>
         </ul>
         <a class="p-link" href="https://github.com/Mahika-raj/fused-groupnorm-silu" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/Mahika-raj/fused-groupnorm-silu <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
+        <div class="metrics">
+          <div class="metric"><span class="m-val">2.32&ndash;3.54&times;</span><span class="m-lbl">faster than eager PyTorch across 7 shapes (T4, fp16)</span></div>
+          <div class="metric"><span class="m-val">up to 5.00&times;</span><span class="m-lbl">faster than <code>torch.compile</code> (1.09&ndash;5.00&times; across shapes)</span></div>
+          <div class="metric"><span class="m-val">42 / 42</span><span class="m-lbl">correctness checks pass (2 implementations, 3 dtypes, 7 shapes)</span></div>
+          <div class="metric"><span class="m-val">3.77&times;</span><span class="m-lbl">mean speedup over <code>torch.compile</code> on L2-resident shapes (&le; 5.2 MB)</span></div>
+          <div class="metric"><span class="m-val">5 &rarr; 3</span><span class="m-lbl">array-sized memory passes after fusion</span></div>
+        </div>
       </article>
 
       <article class="proj">
@@ -227,22 +304,29 @@
         <a class="p-link" href="https://mahikaraj.com/ML_Masters_Proposal-Midterm/final/" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V6L9 1.5Z"/><path d="M9 1.5V6h4.5"/><path d="M5.5 9h5M5.5 11.5h3"/></svg> Read the full report <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
+        <div class="metrics">
+          <div class="metric"><span class="m-val">21.4%</span><span class="m-lbl">lower navigation error on unseen environments with CMA (218.9 m &rarr; 172.1 m)</span></div>
+          <div class="metric"><span class="m-val">0.7 &rarr; 1.1</span><span class="m-lbl">success-weighted nDTW</span></div>
+          <div class="metric"><span class="m-val">32.4 GB</span><span class="m-lbl">of AirSim / Unreal flight data (AerialVLN)</span></div>
+          <div class="metric"><span class="m-val">25</span><span class="m-lbl">city-scale environments</span></div>
+          <div class="metric"><span class="m-val">870+</span><span class="m-lbl">object types</span></div>
+        </div>
       </article>
 
       <article class="proj">
         <span class="p-num" aria-hidden="true"></span>
         <div class="p-top">
-          <h2 class="p-title">Mytherium</h2>
+          <h2 class="p-title">Mytherium<span class="wip">course team project</span></h2>
           <span class="p-dates">Feb 2025 &ndash; May 2025</span>
         </div>
         <div class="stack">
-          <span>Django</span><span>Python</span><span>PostgreSQL</span>
-          <span>JavaScript</span><span>HTML/CSS</span><span>Render</span>
+          <span>Django</span><span>Python</span><span>JavaScript</span><span>HTML/CSS</span>
         </div>
         <ul>
-          <li>Built a deployed Django web app where players collect, trade and quiz on mythical creatures from world cultures &mdash; eight apps covering authentication, collections, a luck-based draw, a marketplace, a myth map, quizzes and notifications.</li>
-          <li>Modelled ownership as a many-to-many relation through a join table so the same creature can belong to many players with per-player state, and built a two-sided <code>Deal</code> model that makes peer-to-peer trades atomic rather than two independent transfers.</li>
-          <li>Wired creature rarity into gameplay: draws are region-scoped and probability-weighted, and creatures grant quiz power-ups &mdash; time boost, eliminate answer, replace question, jump ahead, skip after streak &mdash; so collecting feeds directly back into competing.</li>
+          <li>A CS 2340 team project: a Django web app where players collect, trade and quiz on mythical creatures from world cultures.</li>
+          <li>Built the front end (Django templates, HTML/CSS, JavaScript) and the <strong>trading backend</strong>: a two-sided <code>Deal</code> model with a request, accept and reject flow that checks ownership, swaps both players&rsquo; creature counts on acceptance and notifies both sides.</li>
+          <li>Built the quiz: models, views, admin and pages, drawing five questions per round from an admin-edited bank or the Open Trivia DB API.</li>
+          <li>Wrote the five creature <strong>power-ups</strong> (time boost, eliminate answer, replace question, jump ahead, skip after streak) in JavaScript around a 15-second question timer; players bring up to three of their own creatures into each round.</li>
         </ul>
         <a class="p-link" href="https://github.com/Mahika-raj/Mytherium" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/Mahika-raj/Mytherium <span class="arrow" aria-hidden="true">&rarr;</span>
@@ -269,26 +353,6 @@
         </a>
       </article>
 
-      <article class="proj">
-        <span class="p-num" aria-hidden="true"></span>
-        <div class="p-top">
-          <h2 class="p-title">Agentic Research Assistant<span class="wip">in progress</span></h2>
-          <span class="p-dates">Feb 2026 &ndash; Present</span>
-        </div>
-        <div class="stack">
-          <span>Python</span><span>Qdrant</span><span>BM25</span><span>fastembed</span>
-          <span>Pydantic</span><span>pytest</span><span>Claude API</span>
-        </div>
-        <ul>
-          <li>Built a hybrid retrieval pipeline over a 100-paper arXiv <code>cs.LG</code> corpus: PDFs parsed into section-structured JSON, chunked two ways (fixed token windows and a semantic cascade falling back section &rarr; paragraph &rarr; fixed), and indexed as <strong>5,068 chunks</strong> in Qdrant.</li>
-          <li>Combined dense embeddings (<code>all-MiniLM-L6-v2</code> via fastembed) with sparse BM25, min-max normalizing each within the retrieval pool before an alpha-weighted merge &mdash; so the two scoring scales stay comparable instead of one silently dominating.</li>
-          <li>Wrapped the LLM client with exponential-backoff retries, Pydantic-validated structured outputs behind a self-correcting retry loop, and JSONL tracing. 22 tests cover retry logic, schema validation, hybrid scoring and tokenizer edge cases.</li>
-          <li><em>Next:</em> agent orchestration over these tools, then an eval harness measuring precision@k, latency and answer consistency.</li>
-        </ul>
-        <a class="p-link" href="https://github.com/Mahika-raj/Agentic-Research-Assistant" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/Mahika-raj/Agentic-Research-Assistant <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </article>
 
     </div>
 
