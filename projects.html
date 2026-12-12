@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Mahika Raj</title>
-  <meta name="description" content="Projects by Mahika Raj: a fused GroupNorm+SiLU CUDA kernel for diffusion U-Nets, a fuel-aware vision-language UAV navigation pipeline, Mytherium, a multi-agent research assistant with a live demo, Synapse (a brain-health web app), and VeriStack, a feature store targeting training-serving skew." />
+  <meta name="description" content="Projects by Mahika Raj: a fused GroupNorm+SiLU CUDA kernel for diffusion U-Nets, a fuel-aware vision-language UAV navigation pipeline, Mytherium, a multi-agent research assistant with a live demo, Synapse (a brain-health web app), and VeriStack, a feature store with offline/online consistency checks." />
   <link rel="canonical" href="https://mahikaraj.com/projects.html" />
 
   <meta property="og:type" content="website" />
@@ -340,17 +340,24 @@
           <span class="p-dates">Dec 2025 &ndash; Present</span>
         </div>
         <div class="stack">
-          <span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span>
-          <span>SQLAlchemy</span><span>Alembic</span><span>scikit-learn</span>
+          <span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Celery</span><span>Redis</span>
+          <span>scikit-learn</span><span>Next.js</span><span>Supabase Auth</span><span>GitHub Actions</span>
         </div>
         <ul>
-          <li>A feature store aimed at <strong>training-serving skew</strong> &mdash; the failure where a model sees one definition of a feature in training and a subtly different one in production, and quietly degrades.</li>
-          <li>The design: define each feature once as a versioned SQL template, freeze a feature-set version, backfill it offline to build training matrices, materialize the latest values online for inference, then run consistency checks that report per-feature mismatch rates between the two stores.</li>
-          <li>FastAPI service over a Postgres schema managed with Alembic migrations, with a Next.js frontend wired to the API.</li>
+          <li>A feature store aimed at <strong>training-serving skew</strong>, where a model sees one definition of a feature in training and a subtly different one in production. Each feature is defined once as a versioned SQL template, frozen into a feature-set version, backfilled offline for training and materialized online for serving.</li>
+          <li><strong>Consistency checks</strong> compare the offline and online stores and report mismatch and missing-value rates per feature. Monitoring tracks prediction latency, missing features and drift (PSI) for the served model.</li>
+          <li>FastAPI over Postgres with Alembic migrations; jobs run inline or on a <strong>Celery</strong> worker with Redis. A scikit-learn baseline trains on offline features and serves predictions from online features through <code>/predict</code>, with a Next.js dashboard behind Supabase auth.</li>
+          <li>User-written feature SQL passes a static validator, then runs in a read-only transaction under a SELECT-only database role with a timeout and row cap. Models load only after their SHA-256 matches the hash recorded at training.</li>
+          <li>60 backend tests cover SQL-injection attempts, JWT handling, point-in-time correctness, late-data skew detection and model-artifact tampering. CI adds ruff, mypy, gitleaks secret scanning and dependency audits.</li>
         </ul>
         <a class="p-link" href="https://github.com/Mahika-raj/VeriStack" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/Mahika-raj/VeriStack <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
+        <div class="metrics">
+          <div class="metric"><span class="m-val">60</span><span class="m-lbl">backend tests passing</span></div>
+          <div class="metric"><span class="m-val">5</span><span class="m-lbl">stages: define, backfill, train, serve, verify</span></div>
+          <div class="metric"><span class="m-val">9</span><span class="m-lbl">security risks mapped to a mitigation</span></div>
+        </div>
       </article>
 
 
